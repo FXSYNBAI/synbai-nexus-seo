@@ -19,6 +19,7 @@
 - Ollama: `127.0.0.1:11434`, Qwen 4B model `synbai-nexus-web:4b`
 - Discord: `synaptobot-discord.service`, enabled and always running
 - Cockpit: port 9090; administrative access only
+- RPC/NFS services: disabled on OCI; no NFS mounts are configured
 - Health-check timer: every 5 minutes
 - Runtime backup timer: daily, local `/mnt/data` plus Contabo copy
 
