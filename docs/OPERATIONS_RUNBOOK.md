@@ -10,6 +10,7 @@
 - PostgreSQL: `127.0.0.1:5432`
 - Redis: `127.0.0.1:6379`
 - Host firewall: UFW enabled; inbound allow-list is SSH 22, HTTP 80 and HTTPS 443
+- Fail2ban: `sshd` jail enabled on OCI and Contabo (`maxretry=5`, `findtime=10m`, `bantime=1h`)
 - Keep this host authoritative for account entitlements, Stripe-backed pricing,
   wallet authentication, balances, claims and Solana Devnet settlement.
 
