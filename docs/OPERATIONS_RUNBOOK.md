@@ -27,6 +27,7 @@
 - Health-check includes bot, Ollama, private tunnel and disk thresholds
 - Runtime backup timer: daily, local `/mnt/data` plus Contabo copy
 - Backup archives are listed before transfer; health logs rotate daily with 14 retained copies
+- Contabo assistant smoke-check runs every 5 minutes and verifies API health plus Qwen 4B visibility
 
 ## Change boundaries
 
