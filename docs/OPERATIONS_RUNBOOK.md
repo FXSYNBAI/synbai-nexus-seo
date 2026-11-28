@@ -44,7 +44,7 @@ On Contabo:
 
 ```bash
 systemctl is-active nginx postgresql@16-main redis-server
-curl -fsS https://api.fxsynbai.eu/health
+curl -fsS https://api.fxsynbai.eu/api/health
 ```
 
 ## Rollback order
