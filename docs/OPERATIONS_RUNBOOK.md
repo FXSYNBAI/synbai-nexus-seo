@@ -25,7 +25,7 @@
 - RPC/NFS services: disabled on OCI; no NFS mounts are configured
 - Health-check timer: every 5 minutes
 - Health-check includes bot, Ollama, private tunnel and disk thresholds
-- Host firewall: UFW enabled; inbound allow-list is SSH 22 and Cockpit 9090
+- Host firewall: UFW enabled; inbound allow-list is SSH 22 and rate-limited Cockpit 9090
 - Runtime backup timer: daily, local `/mnt/data` plus Contabo copy
 - Backup archives are listed before transfer; health logs rotate daily with 14 retained copies
 - Contabo assistant smoke-check runs every 5 minutes and verifies API health plus Qwen 4B visibility
