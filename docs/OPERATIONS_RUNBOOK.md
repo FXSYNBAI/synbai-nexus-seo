@@ -19,6 +19,7 @@
 - Host: `alpha` / `141.147.35.165`
 - Shape: ARM A1 Flex, 2 OCPU, 12 GB RAM
 - Ollama: `127.0.0.1:11434`, Qwen 4B model `synbai-nexus-web:4b`
+- Private assistant link: reverse SSH tunnel to Contabo `127.0.0.1:11435`; Ollama is never public
 - Discord: `synaptobot-discord.service`, enabled and always running
 - Cockpit: port 9090; administrative access only
 - RPC/NFS services: disabled on OCI; no NFS mounts are configured
