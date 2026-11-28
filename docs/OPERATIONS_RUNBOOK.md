@@ -9,6 +9,7 @@
 - `api.fxsynbai.eu`: Nginx → `127.0.0.1:8765` (Uvicorn)
 - PostgreSQL: `127.0.0.1:5432`
 - Redis: `127.0.0.1:6379`
+- Host firewall: UFW enabled; inbound allow-list is SSH 22, HTTP 80 and HTTPS 443
 - Keep this host authoritative for account entitlements, Stripe-backed pricing,
   wallet authentication, balances, claims and Solana Devnet settlement.
 
