@@ -12,10 +12,9 @@ usage ledger. It is not a GPU inference host. ComfyUI inference remains on the
 local RTX 5050 and should poll a signed job queue rather than expose its local
 port publicly.
 
-The always-on local Qwen 4B assistant on this OCI instance can handle prompt
-normalisation, job metadata, moderation/routing and basic support. It must not
-receive Stripe secrets, Solana private keys or direct wallet-settlement
-authority. Keep generation requests quota-controlled and record model/worker
-usage server-side.
+The always-on Qwen 4B service on OCI belongs to the SYNBAI Nexus AI Assistant
+at `fxsynbai.eu/ai-support/`. It must remain assigned to that product and is
+not part of the Immersys control plane. A future Immersys assistant must be a
+separate service or explicitly isolated deployment.
 
 The SYNBAI Web3 backend remains on Contabo (`77.216.129.31`).

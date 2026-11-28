@@ -11,6 +11,7 @@ authoritative account, billing, wallet and Web3 API.
 | SYNBAI Nexus website, pricing, account and downloads | `fxsynbai.eu` | Cloudflare Pages |
 | Account, Stripe-backed entitlements, wallet auth, balances, claims and Solana Devnet | `api.fxsynbai.eu` | Contabo VPS `77.216.129.31` |
 | Immersys web app and generation control-plane | `immersys.online` / `api.immersys.online` | OCI ALPHA `141.147.35.165` |
+| SYNBAI Nexus AI Assistant | `fxsynbai.eu/ai-support/` via `api.fxsynbai.eu` | Qwen 4B on OCI, read-only assistant role |
 | Ecosystem/experimental landing pages | `synbai.space` | separate site/project |
 | Automation and bot services | `synaptobot.com` / `api.synaptobot.com` | separate service; never authoritative for SYNBAI balances |
 | Image generation worker | local RTX 5050 + ComfyUI | private outbound worker, no public wallet access |
@@ -38,6 +39,8 @@ authoritative account, billing, wallet and Web3 API.
 ### Stage 2 — OCI control plane
 
 - Deploy an ARM-compatible API/queue/admin service to OCI ALPHA.
+- Keep the existing Qwen 4B service assigned to the SYNBAI Nexus AI Assistant
+  on `fxsynbai.eu`; do not repurpose it for Immersys.
 - Add health endpoint, job idempotency, rate limiting and usage ledger.
 - Use an outbound worker token for the local RTX 5050 ComfyUI worker.
 - Keep generation outputs private until the user session authorizes access.
