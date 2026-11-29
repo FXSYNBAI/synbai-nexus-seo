@@ -182,9 +182,9 @@ function localDemoState(action, rigId) {
     state.rigs = state.rigs || {};
     if (action === 'rig' && !state.rigs[rigId]) state.rigs[rigId] = {started: 0, rewards: 0};
     if (action === 'stake' && state.rigs[rigId]) state.rigs[rigId].started = Math.floor(Date.now() / 1000);
-    if (action === 'claim' && state.rigs[rigId]) { const r = state.rigs[rigId]; if (r.started) { r.rewards += Math.max(0, Math.floor(Date.now()/1000) - r.started) * rates[Math.floor(rigId/2)]; r.started = 0; } }
+    if (action === 'claim' && state.rigs[rigId]) { const r = state.rigs[rigId]; if (r.started) { r.rewards += Math.max(0, Math.floor(Date.now()/1000) - r.started) * rates[Math.floor(rigId/2)]; r.started = Math.floor(Date.now()/1000); } }
     if (action === 'unstake' && state.rigs[rigId]) state.rigs[rigId].started = 0;
-    if (action === 'claim_all') Object.keys(state.rigs).forEach(id => { const r=state.rigs[id]; if(r.started){r.rewards += Math.max(0,Math.floor(Date.now()/1000)-r.started)*rates[Math.floor(id/2)];r.started=0;} });
+    if (action === 'claim_all') Object.keys(state.rigs).forEach(id => { const r=state.rigs[id]; if(r.started){r.rewards += Math.max(0,Math.floor(Date.now()/1000)-r.started)*rates[Math.floor(id/2)];r.started=Math.floor(Date.now()/1000);} });
     if (action === 'alpha') state.alpha = true;
     if (action === 'commander') state.commander = true;
     localStorage.setItem(key, JSON.stringify(state));
