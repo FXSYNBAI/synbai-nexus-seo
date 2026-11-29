@@ -43,24 +43,35 @@
     function discoverLegacyWallets() {
         const providers = [
             ["Phantom", window.phantom?.solana],
-            ["Solflare", window.solflare]
+            ["Solflare", window.solflare],
+            ["MetaMask", window.metamask?.provider]
         ];
         providers.forEach(([name, provider]) => {
-            if (!provider?.connect || !provider?.signMessage) return;
+            if (!provider || typeof provider.request !== "function") return;
             registerWallet({
                 name,
                 chains: ["solana:mainnet"],
                 features: {
-                    "standard:connect": { connect: async () => {
-                        const response = await provider.connect();
-                        const address = response?.publicKey?.toString() || provider.publicKey?.toString();
-                        return { accounts: address ? [{ address, chains: ["solana:mainnet"] }] : [] };
-                    } },
+                    "standard:connect": {
+                        connect: async () => {
+                            try {
+                                const response = await provider.request({ method: 'eth_requestAccounts' });
+                                if (Array.isArray(response)) return { accounts: [{ address: response[0], chains: ["solana:mainnet"] }] };
+                                return { accounts: [{ address: response, chains: ["solana:mainnet"] }] };
+                            } catch (e) {
+                                if (e.code === 4001 || e.reason?.includes("cancelled")) throw e;
+                                throw new Error(`Failed to connect ${name}: ${e.message}`);
+                            }
+                        }
+                    },
                     "solana:signMessage": { signMessage: async ({ message }) => {
-                        const response = await provider.signMessage(message, "utf8");
-                        return [{ signature: response?.signature || response }];
+                        const response = await provider.request({
+                            method: 'personal_sign',
+                            params: [message, selectedAccount || authenticatedAddress]
+                        });
+                        return [{ signature: response }];
                     } },
-                    "standard:disconnect": { disconnect: () => provider.disconnect?.() }
+                    "standard:disconnect": { disconnect: () => provider.clearPersistence?.() }
                 }
             });
         });
@@ -199,7 +210,7 @@
             }
             const signature = Array.isArray(signed) ? signed[0]?.signature : signed?.signature;
             if (!challenge || !signature) throw new Error("The wallet did not return a valid login signature.");
-            await postJson("/api/auth/verify", {
+            await postJson("/api/auth/wallet/verify", {
                 wallet_address: account.address,
                 nonce: challenge.nonce,
                 signature: encodeBase64(signature)
