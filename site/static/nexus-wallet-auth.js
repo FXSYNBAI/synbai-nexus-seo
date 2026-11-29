@@ -9,6 +9,7 @@
     let selectedAccount = null;
     let currentWalletAddress = null;
     let metamaskClientPromise = null;
+    const WALLET_STORAGE_KEY = "synbai_wallet_address";
 
     function announce(message) {
         if (typeof window.showActionMessage === "function") {
@@ -192,6 +193,7 @@
             selectedWallet = wallet;
             selectedAccount = account.address;
             currentWalletAddress = account.address;
+            try { localStorage.setItem(WALLET_STORAGE_KEY, account.address); } catch (_) { }
             updateWalletButton(account.address);
             closePicker();
             announce("Wallet authenticated. This connection is read-only; no blockchain transaction was sent.");
@@ -242,10 +244,19 @@
                 credentials: "include",
                 headers: { Accept: "application/json" }
             });
-            if (!response.ok) return;
-            const data = await response.json();
-            if (!data.authenticated || !data.wallet_address) return;
-            currentWalletAddress = data.wallet_address;
+            if (response.ok) {
+                const data = await response.json();
+                if (data.authenticated && data.wallet_address) {
+                    currentWalletAddress = data.wallet_address;
+                }
+            }
+            if (!currentWalletAddress) {
+                try {
+                    const saved = localStorage.getItem(WALLET_STORAGE_KEY);
+                    if (saved && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(saved)) currentWalletAddress = saved;
+                } catch (_) { }
+            }
+            if (!currentWalletAddress) return;
             await setDashboardWallet(currentWalletAddress);
             updateWalletButton(currentWalletAddress);
             await refreshWalletInventory();
@@ -263,6 +274,7 @@
         selectedWallet = null;
         selectedAccount = null;
         currentWalletAddress = null;
+        try { localStorage.removeItem(WALLET_STORAGE_KEY); } catch (_) { }
         await setDashboardWallet(null);
         updateWalletButton(null);
         await refreshWalletInventory();
