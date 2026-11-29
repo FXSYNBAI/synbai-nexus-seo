@@ -2,7 +2,7 @@
     "use strict";
 
     const wallets = new Map();
-    const API_BASE = new URL("https://api.fxsynbai.eu/api/mining/");
+    const API_BASE = new URL("https://api.fxsynbai.eu/api/");
     const standardApi = Object.freeze({ register: (...items) => items.forEach(registerWallet) });
     let modal = null;
     let selectedWallet = null;
