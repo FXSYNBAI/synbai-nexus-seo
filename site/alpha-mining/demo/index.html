@@ -176,6 +176,20 @@ let serverTime = 0;
 let receivedAt = 0;
 let demoStateLoaded = false;
 const rates = [1, 3, 8, 25];
+function localDemoState(action, rigId) {
+    const key = 'synbai_demo_' + currentWallet;
+    let state = JSON.parse(localStorage.getItem(key) || '{"rigs":{},"alpha":false,"commander":false}');
+    state.rigs = state.rigs || {};
+    if (action === 'rig' && !state.rigs[rigId]) state.rigs[rigId] = {started: 0, rewards: 0};
+    if (action === 'stake' && state.rigs[rigId]) state.rigs[rigId].started = Math.floor(Date.now() / 1000);
+    if (action === 'claim' && state.rigs[rigId]) { const r = state.rigs[rigId]; if (r.started) { r.rewards += Math.max(0, Math.floor(Date.now()/1000) - r.started) * rates[Math.floor(rigId/2)]; r.started = 0; } }
+    if (action === 'unstake' && state.rigs[rigId]) state.rigs[rigId].started = 0;
+    if (action === 'claim_all') Object.keys(state.rigs).forEach(id => { const r=state.rigs[id]; if(r.started){r.rewards += Math.max(0,Math.floor(Date.now()/1000)-r.started)*rates[Math.floor(id/2)];r.started=0;} });
+    if (action === 'alpha') state.alpha = true;
+    if (action === 'commander') state.commander = true;
+    localStorage.setItem(key, JSON.stringify(state));
+    return {...state, server_time: Math.floor(Date.now()/1000)};
+}
 function refreshCounters() {
     if (!demoStateLoaded) return;
     const now = serverTime + Math.floor((performance.now() - receivedAt) / 1000);
@@ -247,13 +261,18 @@ async function updateDemo(action, rigId = 0) {
     const wallet = currentWallet;
     const before = Object.values(activeRigs).reduce((total, rig) => total + rig.rewards, 0);
     try {
-        const apiBase = new URL(window.SYNBAI_API_BASE || "https://api.fxsynbai.eu/api/alpha-mining").href.replace(/\/*$/, "");
-        const response = await fetch(window.snbaiApiUrl('/api/demo'), {
+        const response = await fetch(new URL('/api/alpha-mining/demo', 'https://api.fxsynbai.eu').href, {
             credentials:'include',
             method:'POST', headers:{'Content-Type':'application/json'},
             body:JSON.stringify({action, rig_id: rigId, wallet_address: currentWallet})
         });
-        if (!response.ok) throw new Error('Demo request failed. Check your wallet connection.');
+        if (!response.ok) {
+            const state = localDemoState(action, rigId);
+            serverTime = state.server_time; receivedAt = performance.now(); demoStateLoaded = true;
+            renderRigs(state.rigs); refreshCounters(); inventory.textContent = 'Simulated passes: ' + ([state.alpha && 'Alpha', state.commander && 'Commander'].filter(Boolean).join(', ') || 'None');
+            if (action === 'view') window.showActionMessage('Local demo mode active.');
+            return;
+        }
         if (action === 'export') {
             const url = URL.createObjectURL(await response.blob());
             const link = document.createElement('a');
