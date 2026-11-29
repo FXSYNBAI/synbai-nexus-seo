@@ -184,7 +184,7 @@
             const result = Array.isArray(signed) ? signed[0] : signed;
             if (!result || !result.signature) throw new Error("The wallet did not return a signature.");
             setWalletStatus("Signature received. Verifying your wallet...");
-            await postJson("/api/auth/verify", {
+            await postJson("/api/auth/wallet/verify", {
                 wallet_address: account.address,
                 nonce: challenge.nonce,
                 signature: encodeBase64(result.signature)
