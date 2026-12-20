@@ -1,10 +1,12 @@
 {
   "windows": {
-    "url": "https://downloads.fxsynbai.eu/SYNBAI-Nexus-Setup-0.2.2.0-win-x64.exe",
-    "version": "0.2.2.0",
-    "published": "Nov 24, 2026",
-    "size": "45.3 MB",
-    "sha256": "D38B0D31B3A3EE988A2DA4D15D80B044EC563F52C863AE240DD544964027E052"
+    "url": "https://downloads.fxsynbai.eu/SYNBAI-Nexus-Setup-0.2.2.1-win-x64.exe",
+    "version": "0.2.2.1",
+    "published": "Dec 20, 2026",
+    "size": "38.3 MB",
+    "sha256": "36E49E390357D6791EEA46084E1AEC05A11CD81D1F047E9FB775CC71FE096571",
+    "binaryUrl": "https://downloads.fxsynbai.eu/Synbai-Nexus-0.2.2.1-win-x64.exe",
+    "binarySha256": "60B8853FA01A354B74E8F0AF5B332EECE80374DFDF641A032A6F8B962B342F13"
   },
   "store": { "url": "" }
 }
