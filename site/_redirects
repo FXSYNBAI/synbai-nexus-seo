@@ -3,3 +3,6 @@
 /fishing /farm/ 301
 /fishing/ /farm/ 301
 /fishing/* /farm/ 301
+/pricing /download/ 301
+/pricing/ /download/ 301
+/pricing/* /download/ 301

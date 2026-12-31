@@ -39,18 +39,18 @@
   };
   if (document.querySelector('[data-release-channel]')) {
     fetch('/static/release.json', {cache:'no-store'}).then(r => {if (!r.ok) throw new Error(); return r.json();}).then(release => {
-      for (const channel of ['windows', 'store']) {
+      for (const channel of ['windows', 'store', 'linux']) {
         const url = safeUrl(release[channel]?.url || '', channel === 'store');
         if (!url) continue;
         const host = document.querySelector('[data-release-channel="' + channel + '"]');
         if (!host) continue;
         const link = document.createElement('a');
         link.className = 'ent-button'; link.href = url;
-        if (channel === 'windows') link.setAttribute('download', '');
-        link.textContent = channel === 'windows' ? 'Download for Windows ↓' : 'Get it from Microsoft Store ↗';
+        if (channel !== 'store') link.setAttribute('download', '');
+        link.textContent = channel === 'windows' ? 'Download Windows installer ↓' : channel === 'linux' ? 'Download Linux .deb ↓' : 'Get it from Microsoft Store ↗';
         host.querySelector('[data-release-action]').replaceChildren(link);
         host.querySelector('[data-release-state]').textContent = 'Available';
-        host.querySelector('[data-release-status]').textContent = channel === 'windows' ? 'Official SYNBAI Nexus Windows installer.' : 'Open the official product listing in Microsoft Store.';
+        host.querySelector('[data-release-status]').textContent = channel === 'windows' ? 'Official signed SYNBAI Nexus Windows installer.' : channel === 'linux' ? 'Linux x86_64 Debian package.' : 'Open the official product listing in Microsoft Store.';
         for (const key of ['version', 'published', 'size', 'sha256']) {
           const field = host.querySelector('[data-release-field="' + key + '"]');
           if (field && release[channel]?.[key]) field.textContent = release[channel][key];
