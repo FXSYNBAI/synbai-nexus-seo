@@ -3,6 +3,7 @@
 /fishing /farm/ 301
 /fishing/ /farm/ 301
 /fishing/* /farm/ 301
-/pricing /download/ 301
-/pricing/ /download/ 301
-/pricing/* /download/ 301
+/pricing /download/#free-forever 301
+/pricing/ /download/#free-forever 301
+/pricing/* /download/#free-forever 301
+
