@@ -1,0 +1,17 @@
+.build312
+dist
+.git
+__pycache__
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+data
+models
+results
+exports
+output
+baseline_documents
+verification

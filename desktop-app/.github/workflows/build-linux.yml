@@ -1,0 +1,30 @@
+name: Build Linux release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux packages in Docker
+        env:
+          APP_VERSION: 0.2.2.3
+        run: |
+          docker build --pull --build-arg "APP_VERSION=$APP_VERSION" -f docker/linux.Dockerfile -t synbai-nexus-linux-builder .
+          mkdir -p dist/linux
+          container_id="$(docker create synbai-nexus-linux-builder)"
+          trap 'docker rm -f "$container_id" >/dev/null 2>&1 || true' EXIT
+          docker cp "$container_id:/out/." dist/linux/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synbai-nexus-linux-x86_64
+          path: dist/linux/*
+          if-no-files-found: error

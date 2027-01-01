@@ -16,6 +16,10 @@ SYNBAI Nexus is a free MT5 EA generator and quantitative research workspace for 
 
 Verify an email address to activate the free license. Newsletter consent is optional. Windows signed installers and Linux packages are attached to the GitHub release; Linux packages target x86_64 systems with glibc 2.36 or newer.
 
+## Desktop application source
+
+The SYNBAI Nexus desktop application source, tests, and Windows/Linux packaging scripts are in [desktop-app/](desktop-app/README.md). Versioned installers and packages are attached to the [GitHub releases](https://github.com/FXSYNBAI/synbai-nexus-seo/releases).
+
 ## Research workflow
 
 1. Import or select historical market data.
@@ -42,3 +46,4 @@ Use the website research pages for methodology and documentation. Open a GitHub 
 - [X build-in-public content calendar](docs/X-CONTENT-CALENDAR.md)
 - [Release 0.2.2.3](releases/SYNBAI-Nexus-Free-Forever-0.2.2.3.md)
 - [Previous release 0.2.0.1](releases/SYNBAI-Nexus-0.2.0.1.md)
+
