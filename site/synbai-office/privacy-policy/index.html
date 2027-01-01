@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c10">
+  <title>Synbai Office Privacy Policy</title>
+  <meta name="description" content="Privacy information for Synbai Office, including its local features and optional online translation, grammar, and donation services.">
+  <link rel="canonical" href="https://fxsynbai.eu/synbai-office/privacy-policy/">
+  <style>
+    :root{color-scheme:dark;--bg:#080c10;--panel:#10171b;--line:#263638;--text:#eef8f5;--muted:#a7b8b3;--green:#8dff75}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0,#102523 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--green);text-underline-offset:3px}
+    .wrap{width:min(920px,calc(100% - 36px));margin-inline:auto}
+    header{border-bottom:1px solid var(--line);background:#080c10f2}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{color:var(--text);font-weight:850;letter-spacing:.04em;text-decoration:none}
+    .navlinks{display:flex;gap:18px;flex-wrap:wrap}
+    .navlinks a{color:var(--muted);font-size:14px;text-decoration:none}
+    main{padding:64px 0 82px}
+    .eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1{font-size:clamp(38px,7vw,62px);line-height:1.05;letter-spacing:-.045em;margin:12px 0}
+    .lead,.updated{color:var(--muted)}
+    .updated{font-size:14px;margin:0 0 34px}
+    .content{padding:clamp(22px,5vw,44px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#11191d,#0c1114);box-shadow:0 22px 70px #0005}
+    h2{margin:34px 0 8px;font-size:22px;line-height:1.3}
+    h2:first-child{margin-top:0}
+    p,li{color:#c7d5d1}
+    ul{padding-left:22px}
+    li+li{margin-top:8px}
+    footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+    @media(max-width:600px){.nav{align-items:flex-start;padding:16px 0;flex-direction:column}.navlinks{gap:12px}main{padding:42px 0 56px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">SYNBAI</a>
+      <nav class="navlinks" aria-label="Privacy links">
+        <a href="/">SYNBAI Nexus</a>
+        <a href="/privacy-policy/">Other SYNBAI services</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="wrap">
+    <p class="eyebrow">Synbai Office · Windows app</p>
+    <h1>Privacy Policy</h1>
+    <p class="lead">This policy applies to the Synbai Office Windows desktop app. Other products and online services on fxsynbai.eu are covered separately.</p>
+    <p class="updated"><strong>Effective date:</strong> January 1, 2027</p>
+    <article class="content">
+      <h2>1. Who operates Synbai Office</h2>
+      <p>Synbai Office is operated by PLOESTEANU DAN VICTOR PFA. For privacy questions or requests, contact <a href="mailto:support@fxsynbai.eu">support@fxsynbai.eu</a>.</p>
+
+      <h2>2. Documents and local features</h2>
+      <p>Synbai Office opens, edits, and saves files at locations you choose on your device. It does not require a Synbai Office account and does not upload documents to Synbai for storage.</p>
+      <p>PDF viewing and signing, spelling and autocorrection, and the optional Ollama assistant are designed to run locally. The Ollama assistant sends its prompt to an Ollama service on your own computer at the local address configured by the app. Windows speech-to-text uses an installed Windows speech recognizer on your device.</p>
+      <p>PDF signing uses a certificate and private key available to your Windows user account. The app uses that key locally to sign and does not upload the private key to Synbai.</p>
+
+      <h2>3. Optional online translation</h2>
+      <p>When you choose <strong>Translate text online</strong>, the text in the translation box (up to 4,500 characters) and the selected source and target languages are sent over HTTPS to MyMemory at <code>api.mymemory.translated.net</code> to obtain a translation. The request happens only when you invoke the feature. Do not send confidential, sensitive, or personal information.</p>
+      <p>MyMemory is a separate service. Its published terms say submitted translation segments may be stored long term and describe collection of IP address and request timing for internal logs. MyMemory may also share data with external machine-translation partners. Synbai does not control MyMemory’s processing or retention. Review <a href="https://mymemory.translated.net/terms-and-conditions" rel="noopener noreferrer">MyMemory’s terms and privacy information</a> and <a href="https://mymemory.translated.net/doc/spec.php" rel="noopener noreferrer">API documentation</a> before using online translation.</p>
+
+      <h2>4. Optional grammar checking</h2>
+      <p>Grammar checking sends the document text and selected language to the LanguageTool-compatible endpoint shown in the grammar window only after you choose <strong>Check grammar</strong>. The default endpoint is on your own device at <code>127.0.0.1:8081</code>. If you configure a non-local server, Synbai Office asks for confirmation before sending the text and language to that server.</p>
+      <p>The configured endpoint can use HTTP or HTTPS. Choose a server you trust and avoid sending confidential, sensitive, or personal information. The endpoint operator’s own privacy and retention practices apply; Synbai does not control them.</p>
+
+      <h2>5. Donations and external links</h2>
+      <p>If you choose <strong>Donate</strong>, Synbai Office opens PayPal with the donation account and amount you selected. PayPal handles the transaction and information you provide there under its own privacy policy. Synbai Office does not process payment details.</p>
+      <p>If you open an external link from the app, the destination site may receive standard connection information. Its own privacy policy applies. The app does not attach your document text to those links.</p>
+
+      <h2>6. Storage, choices, and requests</h2>
+      <p>Synbai Office does not keep a cloud copy of your documents. You control the local files you open and save. You can avoid optional third-party processing by not using online translation, not configuring a remote grammar endpoint, and not opening the PayPal donation flow.</p>
+      <p>For questions or requests about information handled by the app operator, contact <a href="mailto:support@fxsynbai.eu">support@fxsynbai.eu</a>. Information sent to MyMemory, a grammar endpoint, PayPal, or another external site is handled by that provider under its own terms and privacy practices.</p>
+
+      <h2>7. Changes</h2>
+      <p>This policy may be updated when Synbai Office or its optional services change. The effective date above identifies this version.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">© 2027 PLOESTEANU DAN VICTOR PFA · <a href="mailto:support@fxsynbai.eu">support@fxsynbai.eu</a></div>
+  </footer>
+</body>
+</html>
